@@ -1,0 +1,990 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>UNASMOH Cap-Haïtien — Université Américaine des Sciences Modernes d'Haïti</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Playfair+Display:wght@700;800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link rel="stylesheet" href="/static/css/style.css">
+</head>
+<body>
+
+    <!-- ====================================================================== -->
+    <!-- 1. SITE WEB PUBLIC INSTITUTIONNEL — UNASMOH CAP-HAÏTIEN                -->
+    <!-- ====================================================================== -->
+    <div id="view-public" class="active-view">
+        
+        <!-- NAVIGATION PUBLIQUE -->
+        <header class="public-header">
+            <div class="container nav-inner">
+                <a href="#accueil" class="brand-lockup">
+                    <img src="/static/images/logo_unasmoh.jpg" alt="Logo Officiel UNASMOH" class="nav-logo">
+                    <div>
+                        <span class="brand-title">UNASMOH</span>
+                        <span class="brand-sub">Campus Cap-Haïtien • S'ouvrir à votre savoir</span>
+                    </div>
+                </a>
+
+                <nav class="public-links">
+                    <a href="#accueil">Accueil</a>
+                    <a href="#filieres">Filières</a>
+                    <a href="#tarifs">Tarifs & Admission</a>
+                    <a href="#inscription-en-ligne">S'inscrire</a>
+                    <a href="#espace-etudiant">Mon Dossier / Notes</a>
+                </nav>
+
+                <div class="nav-buttons">
+                    <button class="btn btn-gold" onclick="App.ouvrirPortailGestion()">
+                        <i class="fa-solid fa-user-shield"></i> Portail Administration
+                    </button>
+                </div>
+            </div>
+        </header>
+
+        <!-- HERO SECTION -->
+        <section id="accueil" class="hero">
+            <div class="container hero-grid">
+                <div class="hero-text">
+                    <span class="hero-pill">
+                        <i class="fa-solid fa-graduation-cap"></i>
+                        Rentrée Académique : <strong id="hero-date-rentree">Novembre 2026</strong>
+                    </span>
+                    <h1>Université Américaine des Sciences Modernes d'Haïti — <span>Cap-Haïtien</span></h1>
+                    <p class="hero-lead">
+                        <strong>« S'ouvrir à votre savoir »</strong> — Formez-vous aux métiers d'avenir dans le Nord d'Haïti avec nos programmes de licence (4 ou 5 ans) en semaine ou en week-end, avec options <strong>demi-bourse</strong> et <strong>bourse partielle</strong>.
+                    </p>
+                    <div class="hero-cta-row">
+                        <a href="#inscription-en-ligne" class="btn btn-primary btn-lg">
+                            <i class="fa-solid fa-file-signature"></i> Demande d'Admission en Ligne
+                        </a>
+                        <a href="#espace-etudiant" class="btn btn-outline-light btn-lg">
+                            <i class="fa-solid fa-magnifying-glass"></i> Consulter Dossier & Relevé
+                        </a>
+                    </div>
+                    <div class="campus-strip">
+                        <span><i class="fa-solid fa-location-dot"></i> Réseau National :</span>
+                        <strong>Cap-Haïtien</strong> • Port-de-Paix (Siège) • Gonaïves • Carrefour • Port-au-Prince • Delmas
+                    </div>
+                </div>
+                <div class="hero-emblem-card">
+                    <img src="/static/images/logo_unasmoh.jpg" alt="Emblème Officiel UNASMOH" class="hero-logo-img">
+                    <div class="emblem-caption">
+                        <h3>Campus du Cap-Haïtien</h3>
+                        <p>Excellence académique, suivi personnalisé et gestion informatisée des parcours étudiants.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SECTION FILIÈRES & PROGRAMMES (5.1) -->
+        <section id="filieres" class="section bg-light">
+            <div class="container">
+                <div class="section-head">
+                    <span class="tag">Offre Académique Officielle</span>
+                    <h2>Filières & Programmes d'Études</h2>
+                    <p>Choisissez la filière adaptée à votre projet professionnel et profitez de nos formules de bourses.</p>
+                </div>
+
+                <div class="program-columns">
+                    <!-- Demi-bourse -->
+                    <div class="program-box">
+                        <div class="prog-header prog-blue">
+                            <div>
+                                <span class="badge badge-gold">Licence 4 ou 5 ans</span>
+                                <h3>Programme Demi-Bourse</h3>
+                            </div>
+                            <span class="prog-price" id="pub-prix-demi">3 500 $ / semestre</span>
+                        </div>
+                        <ul class="filiere-list" id="public-filieres-demi">
+                            <!-- Injecté dynamiquement -->
+                        </ul>
+                    </div>
+
+                    <!-- Bourse partielle -->
+                    <div class="program-box">
+                        <div class="prog-header prog-orange">
+                            <div>
+                                <span class="badge badge-light">Paiement Annuel</span>
+                                <h3>Programme à Bourse Partielle</h3>
+                            </div>
+                            <span class="prog-price" id="pub-prix-partielle">5 000 $ / an</span>
+                        </div>
+                        <ul class="filiere-list" id="public-filieres-partielle">
+                            <!-- Injecté dynamiquement -->
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SECTION TARIFS, HORAIRES & 6 PIÈCES (5.2, 5.3, 5.4) -->
+        <section id="tarifs" class="section">
+            <div class="container">
+                <div class="info-three-cols">
+                    <!-- Grille tarifaire -->
+                    <div class="card p-24">
+                        <h3><i class="fa-solid fa-coins text-gold"></i> Grille des Frais</h3>
+                        <table class="mini-table" id="public-tarifs-table">
+                            <tbody>
+                                <!-- Injecté dynamiquement -->
+                            </tbody>
+                        </table>
+                        <p class="helper-note">Les tarifs sont paramétrables par l'administration de l'université.</p>
+                    </div>
+
+                    <!-- 6 Pièces à fournir -->
+                    <div class="card p-24">
+                        <h3><i class="fa-solid fa-folder-open text-primary"></i> Pièces d'Admission (6)</h3>
+                        <ol class="pieces-ordered-list">
+                            <li>Trois (3) photos d'identification</li>
+                            <li>Copie de l'acte de naissance</li>
+                            <li>Fiche ou certificat de Bacc II</li>
+                            <li>Paiement des frais d'inscription</li>
+                            <li>Carte d'identification (CIN ou NIF)</li>
+                            <li>Fiche de demande d'admission remplie</li>
+                        </ol>
+                    </div>
+
+                    <!-- Horaires -->
+                    <div class="card p-24">
+                        <h3><i class="fa-regular fa-clock text-orange"></i> Horaires & Campus</h3>
+                        <div class="horaire-item">
+                            <strong>En Semaine</strong>
+                            <p>Lundi au Vendredi — Vacation matin & soir</p>
+                        </div>
+                        <div class="horaire-item">
+                            <strong>Week-End</strong>
+                            <p>Samedi & Dimanche — Formation continue & travailleurs</p>
+                        </div>
+                        <div class="horaire-item">
+                            <strong>Siège & Campus Cap-Haïtien</strong>
+                            <p>Siège : Port-de-Paix (Rue trois Grâces, Collège Jean Price Mars n° 6)<br>
+                            Antenne Nord : Cap-Haïtien, Rue 18 L</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SECTION INSCRIPTION EN LIGNE (RF1, RF2, RF3) -->
+        <section id="inscription-en-ligne" class="section bg-slate-soft">
+            <div class="container">
+                <div class="section-head">
+                    <span class="tag">Admission Numérique</span>
+                    <h2>Formulaire de Demande d'Admission</h2>
+                    <p>Remplissez votre fiche en ligne en toute sécurité. Calcul automatique des frais et contrôle anti-doublon immédiat.</p>
+                </div>
+
+                <div class="admission-layout">
+                    <form id="form-public-inscription" class="card p-28" onsubmit="App.soumettreInscriptionPublique(event)">
+                        <div class="form-grid-2">
+                            <div class="form-group">
+                                <label>Nom <span class="req">*</span></label>
+                                <input type="text" id="pub-nom" required placeholder="Ex: Jean">
+                                <small class="field-hint">Lettres uniquement (pas de chiffres).</small>
+                            </div>
+                            <div class="form-group">
+                                <label>Prénom <span class="req">*</span></label>
+                                <input type="text" id="pub-prenom" required placeholder="Ex: Marc-Antoine">
+                                <small class="field-hint">Lettres uniquement.</small>
+                            </div>
+                            <div class="form-group">
+                                <label>Date de naissance <span class="req">*</span></label>
+                                <input type="date" id="pub-dob" required>
+                                <small class="field-hint">Sélection par calendrier (vérification d'unicité).</small>
+                            </div>
+                            <div class="form-group">
+                                <label>Sexe <span class="req">*</span></label>
+                                <select id="pub-sexe" required>
+                                    <option value="M">Masculin</option>
+                                    <option value="F">Féminin</option>
+                                </select>
+                                <small class="field-hint">Mention officielle pour le dossier.</small>
+                            </div>
+                            <div class="form-group">
+                                <label>Adresse E-mail <span class="req">*</span></label>
+                                <input type="email" id="pub-email" required placeholder="etudiant@exemple.com">
+                                <small class="field-hint">Format valide requis (ex: nom@domaine.com).</small>
+                            </div>
+                            <div class="form-group">
+                                <label>Téléphone <span class="req">*</span></label>
+                                <input type="text" id="pub-tel" required placeholder="+509 XXXX-XXXX">
+                                <small class="field-hint">Numéro joignable pour le suivi du dossier.</small>
+                            </div>
+                            <div class="form-group">
+                                <label>Campus <span class="req">*</span></label>
+                                <select id="pub-campus" required></select>
+                                <small class="field-hint">Campus Cap-Haïtien ou autre antenne UNASMOH.</small>
+                            </div>
+                            <div class="form-group">
+                                <label>Filière d'études <span class="req">*</span></label>
+                                <select id="pub-filiere" required onchange="App.syncProgrammeDepuisFiliere('pub')"></select>
+                                <small class="field-hint">Détermine le programme de bourse applicable.</small>
+                            </div>
+                            <div class="form-group">
+                                <label>Type de Programme <span class="req">*</span></label>
+                                <select id="pub-programme" required onchange="App.mettreAJourApercuFrais('pub')">
+                                    <option value="Demi-bourse">Demi-bourse (Semestriel)</option>
+                                    <option value="Sans demi-bourse">Sans demi-bourse (Semestriel)</option>
+                                    <option value="Bourse partielle">Bourse partielle (Annuel)</option>
+                                </select>
+                                <small class="field-hint">Mise à jour automatique du montant dû.</small>
+                            </div>
+                            <div class="form-group">
+                                <label>Horaire souhaité <span class="req">*</span></label>
+                                <select id="pub-horaire" required>
+                                    <option value="Semaine">En Semaine</option>
+                                    <option value="Week-end">En Week-end</option>
+                                </select>
+                                <small class="field-hint">Vacation des cours.</small>
+                            </div>
+                        </div>
+
+                        <div class="form-group mt-12">
+                            <label>Loisirs & Activités Parascolaires</label>
+                            <div id="pub-loisirs-group" class="checkbox-grid"></div>
+                        </div>
+
+                        <div id="pub-inscription-resultat" class="result-banner" style="display:none;"></div>
+
+                        <div class="form-actions-right">
+                            <button type="submit" class="btn btn-primary btn-lg">
+                                <i class="fa-solid fa-paper-plane"></i> Soumettre ma Demande d'Admission
+                            </button>
+                        </div>
+                    </form>
+
+                    <!-- APERÇU CALCUL AUTOMATIQUE DES FRAIS (RF3) -->
+                    <aside class="card p-24 fee-summary-card">
+                        <h3><i class="fa-solid fa-calculator text-gold"></i> Estimation des Frais (RF3)</h3>
+                        <p class="text-muted">Calcul automatique selon le programme sélectionné :</p>
+                        <div class="fee-lines" id="pub-fee-lines">
+                            <!-- Injecté dynamiquement -->
+                        </div>
+                        <div class="fee-total-box">
+                            <span>Total Estimé :</span>
+                            <strong id="pub-fee-total">-- $</strong>
+                        </div>
+                        <div class="fee-note">
+                            <i class="fa-solid fa-circle-info"></i>
+                            Une fois soumise, présentez vos 6 pièces physiques au bureau des admissions du Cap-Haïtien avec votre numéro de matricule pour finaliser votre inscription aux cours.
+                        </div>
+                    </aside>
+                </div>
+            </div>
+        </section>
+
+        <!-- SECTION PORTAIL ÉTUDIANT (CONSULTATION DOSSIER & RELEVÉ RF16) -->
+        <section id="espace-etudiant" class="section">
+            <div class="container">
+                <div class="section-head">
+                    <span class="tag">Portail Étudiant</span>
+                    <h2>Consulter Mon Dossier, Mes Notes & Mon Relevé</h2>
+                    <p>Entrez votre numéro de matricule pour vérifier l'avancement de vos pièces, vos paiements, vos cours et imprimer votre relevé de notes.</p>
+                </div>
+
+                <div class="student-lookup-box card p-24">
+                    <div class="lookup-row">
+                        <input type="text" id="student-matricule-input" placeholder="Entrez votre matricule (ex: UNA-CAP-2026-001)">
+                        <button class="btn btn-primary" onclick="App.consulterReleveEtudiant()">
+                            <i class="fa-solid fa-magnifying-glass"></i> Consulter mon Dossier
+                        </button>
+                    </div>
+                </div>
+
+                <div id="student-portal-result" class="mt-20" style="display:none;"></div>
+            </div>
+        </section>
+
+        <!-- FOOTER PUBLIC -->
+        <footer class="public-footer">
+            <div class="container footer-grid">
+                <div>
+                    <h4>UNASMOH — Cap-Haïtien</h4>
+                    <p>Université Américaine des Sciences Modernes d'Haïti • « S'ouvrir à votre savoir »</p>
+                </div>
+                <div class="footer-right">
+                    <p>Système informatisé d'inscription et de gestion académique (Version 1.0 — Novembre 2026)</p>
+                    <p class="small">Promotion 2021-2026 — Sciences Informatiques</p>
+                </div>
+            </div>
+        </footer>
+    </div>
+
+    <!-- ====================================================================== -->
+    <!-- 2. PORTAIL INTERNE DE GESTION (MULTI-ACTEURS : AGENT / PROF / ADMIN)   -->
+    <!-- ====================================================================== -->
+    <div id="view-app">
+        
+        <aside class="sidebar">
+            <div class="sidebar-brand">
+                <img src="/static/images/logo_unasmoh.jpg" alt="UNASMOH" class="sidebar-logo">
+                <div>
+                    <h2>UNASMOH</h2>
+                    <span>Cap-Haïtien • Gestion</span>
+                </div>
+            </div>
+
+            <div class="sidebar-top-action">
+                <button class="btn-back-site" onclick="App.fermerPortailGestion()">
+                    <i class="fa-solid fa-arrow-left"></i> Retour au Site Public
+                </button>
+            </div>
+
+            <nav class="sidebar-menu">
+                <button class="side-btn active" data-tab="dashboard">
+                    <i class="fa-solid fa-chart-line"></i> Tableau de Bord
+                </button>
+                <button class="side-btn" data-tab="inscriptions">
+                    <i class="fa-solid fa-users"></i> Inscriptions & Dossiers
+                </button>
+                <button class="side-btn" data-tab="cours">
+                    <i class="fa-solid fa-book"></i> Cours & Affectations
+                </button>
+                <button class="side-btn" data-tab="emploi">
+                    <i class="fa-solid fa-calendar-days"></i> Enseignants & Horaires
+                </button>
+                <button class="side-btn" data-tab="notes">
+                    <i class="fa-solid fa-file-pen"></i> Évaluations & Notes
+                </button>
+                <button class="side-btn" data-tab="admin">
+                    <i class="fa-solid fa-gears"></i> Administration & Tarifs
+                </button>
+            </nav>
+
+            <div class="sidebar-user-box">
+                <div class="sidebar-user-info">
+                    <div class="user-avatar"><i class="fa-solid fa-user-shield"></i></div>
+                    <div>
+                        <strong id="auth-user-name">Non connecté</strong>
+                        <span id="auth-user-role">--</span>
+                    </div>
+                </div>
+                <button class="btn-logout" onclick="App.deconnecter()">
+                    <i class="fa-solid fa-right-from-bracket"></i> Se Déconnecter
+                </button>
+            </div>
+        </aside>
+
+        <main class="app-main">
+            <header class="app-topbar">
+                <div>
+                    <h1 id="app-page-title">Tableau de Bord & Statistiques</h1>
+                    <p id="app-page-subtitle">Indicateurs globaux par campus, filière et réussite académique</p>
+                </div>
+                <div class="topbar-actions">
+                    <span class="role-badge" id="topbar-role-badge"><i class="fa-solid fa-shield-halved"></i> Administrateur</span>
+                    <button id="btn-topbar-nouvelle-inscription" class="btn btn-primary" onclick="App.ouvrirModalNouvelleInscription()">
+                        <i class="fa-solid fa-user-plus"></i> Nouvelle Inscription
+                    </button>
+                </div>
+            </header>
+
+            <div class="app-content">
+
+                <div id="role-workspace-banner" class="role-workspace-banner">
+                    <div class="role-banner-icon"><i id="role-banner-ico" class="fa-solid fa-user-shield"></i></div>
+                    <div class="role-banner-text">
+                        <strong id="role-banner-title">Espace Administrateur Général</strong>
+                        <p id="role-banner-desc">Accès intégral au portail universitaire.</p>
+                    </div>
+                </div>
+
+                <!-- ONGLET 1 : TABLEAU DE BORD & STATISTIQUES (DIRECTION) -->
+                <section id="tab-dashboard" class="app-tab active">
+                    <div class="kpi-row">
+                        <div class="kpi-card border-blue">
+                            <span class="kpi-title">Total Étudiants Inscrits</span>
+                            <strong class="kpi-num" id="stat-total">--</strong>
+                            <small>Tous campus confondus</small>
+                        </div>
+                        <div class="kpi-card border-gold">
+                            <span class="kpi-title">Campus Cap-Haïtien</span>
+                            <strong class="kpi-num" id="stat-cap">--</strong>
+                            <small>Inscrits à l'antenne du Nord</small>
+                        </div>
+                        <div class="kpi-card border-green">
+                            <span class="kpi-title">Dossiers Complets (RG2)</span>
+                            <strong class="kpi-num" id="stat-complets">--</strong>
+                            <small id="stat-incomplets-sub">-- incomplet(s)</small>
+                        </div>
+                        <div class="kpi-card border-orange">
+                            <span class="kpi-title">Recettes Encaissées</span>
+                            <strong class="kpi-num" id="stat-recettes">-- $</strong>
+                            <small id="stat-solde-sub">Solde dû : -- $</small>
+                        </div>
+                    </div>
+
+                    <div class="dash-grid-2">
+                        <div class="card p-20">
+                            <div class="card-head-flex">
+                                <h3>Répartition des Inscrits par Campus</h3>
+                                <a href="/api/inscriptions/export-csv" class="btn btn-sm btn-secondary">
+                                    <i class="fa-solid fa-file-csv"></i> Exporter CSV Global
+                                </a>
+                            </div>
+                            <table class="data-table">
+                                <thead><tr><th>Campus</th><th>Nombre d'Inscrits</th></tr></thead>
+                                <tbody id="dash-campus-body"></tbody>
+                            </table>
+                        </div>
+
+                        <div class="card p-20">
+                            <h3>Statistiques de Réussite par Cours (RF16)</h3>
+                            <table class="data-table">
+                                <thead><tr><th>Cours</th><th>Inscrits</th><th>Réussis</th><th>Moyenne</th></tr></thead>
+                                <tbody id="dash-reussite-body"></tbody>
+                            </table>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- ONGLET 2 : INSCRIPTIONS, PIÈCES & PAIEMENTS (RF4, RF5, RF6, RF7) -->
+                <section id="tab-inscriptions" class="app-tab">
+                    <div class="toolbar card p-16 mb-16">
+                        <input type="text" id="filter-insc-search" placeholder="Rechercher matricule, nom, prénom, email..." oninput="App.chargerInscriptions()">
+                        <select id="filter-insc-campus" onchange="App.chargerInscriptions()">
+                            <option value="">Tous les campus</option>
+                        </select>
+                        <select id="filter-insc-filiere" onchange="App.chargerInscriptions()">
+                            <option value="">Toutes les filières</option>
+                        </select>
+                        <select id="filter-insc-horaire" onchange="App.chargerInscriptions()">
+                            <option value="">Tous horaires</option>
+                            <option value="Semaine">Semaine</option>
+                            <option value="Week-end">Week-end</option>
+                        </select>
+                        <select id="filter-insc-statut" onchange="App.chargerInscriptions()">
+                            <option value="">Tous statuts</option>
+                            <option value="Complet">Complet</option>
+                            <option value="Incomplet">Incomplet</option>
+                        </select>
+                        <button class="btn btn-secondary" onclick="App.exporterCSVInscriptions()">
+                            <i class="fa-solid fa-download"></i> Export CSV
+                        </button>
+                    </div>
+
+                    <div class="card table-wrap">
+                        <table class="data-table">
+                            <thead>
+                                <tr>
+                                    <th>Matricule</th>
+                                    <th>Étudiant</th>
+                                    <th>Campus & Horaire</th>
+                                    <th>Filière & Programme</th>
+                                    <th>Pièces (RG2)</th>
+                                    <th>Finances (Solde RG4)</th>
+                                    <th>Statut</th>
+                                    <th>Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody id="inscriptions-tbody"></tbody>
+                        </table>
+                    </div>
+                </section>
+
+                <!-- ONGLET 3 : COURS & AFFECTATION DES ÉTUDIANTS (RF9, RF12, RG3) -->
+                <section id="tab-cours" class="app-tab">
+                    <div class="dash-grid-2">
+                        <div id="card-catalogue-cours" class="card p-20">
+                            <div class="card-head-flex">
+                                <h3>Catalogue des Cours (RF9)</h3>
+                                <button id="btn-creer-cours" class="btn btn-sm btn-primary" onclick="App.ouvrirModalNouveauCours()">
+                                    <i class="fa-solid fa-plus"></i> Créer un Cours
+                                </button>
+                            </div>
+                            <table class="data-table">
+                                <thead><tr><th>Code & Intitulé</th><th>Filière / Sem.</th><th>Crédits</th><th>Enseignant</th><th>Inscrits</th><th>Actions</th></tr></thead>
+                                <tbody id="cours-tbody"></tbody>
+                            </table>
+                        </div>
+
+                        <div class="card p-20">
+                            <h3>Inscription d'un Étudiant à un Cours (RF12 & RG3)</h3>
+                            <p class="text-muted mb-12">Règle RG3 : Seuls les étudiants ayant un dossier <strong>« Complet »</strong> peuvent être inscrits aux cours.</p>
+                            <form onsubmit="App.inscrireEtudiantAuCours(event)">
+                                <div class="form-group">
+                                    <label>Étudiant</label>
+                                    <select id="cours-etudiant-select" required></select>
+                                </div>
+                                <div class="form-group">
+                                    <label>Cours</label>
+                                    <select id="cours-cible-select" required></select>
+                                </div>
+                                <button type="submit" class="btn btn-primary w-100">
+                                    <i class="fa-solid fa-user-check"></i> Inscrire au Cours
+                                </button>
+                            </form>
+
+                            <hr class="divider">
+                            <div class="card-head-flex">
+                                <h4>Étudiants inscrits au cours sélectionné</h4>
+                                <button class="btn btn-sm btn-secondary" onclick="App.exporterCoursCSV()">Export CSV</button>
+                            </div>
+                            <table class="data-table mt-8">
+                                <thead><tr><th>Matricule</th><th>Nom</th><th>Moyenne</th><th>Résultat</th></tr></thead>
+                                <tbody id="cours-inscrits-tbody"></tbody>
+                            </table>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- ONGLET 4 : ENSEIGNANTS & EMPLOI DU TEMPS (RF10, RF11, RG8) -->
+                <section id="tab-emploi" class="app-tab">
+                    <div class="dash-grid-2">
+                        <div class="card p-20">
+                            <div class="card-head-flex">
+                                <h3>Corps Enseignant (RF10)</h3>
+                                <button id="btn-ajouter-enseignant" class="btn btn-sm btn-primary" onclick="App.ouvrirModalEnseignant()">
+                                    <i class="fa-solid fa-plus"></i> Ajouter Enseignant
+                                </button>
+                            </div>
+                            <table class="data-table">
+                                <thead><tr><th>Nom</th><th>Spécialité</th><th>Contact</th></tr></thead>
+                                <tbody id="enseignants-tbody"></tbody>
+                            </table>
+                        </div>
+
+                        <div id="card-planifier-seance" class="card p-20">
+                            <div class="card-head-flex">
+                                <h3>Planifier une Séance (RG8 Anti-Conflit)</h3>
+                            </div>
+                            <form onsubmit="App.planifierSeance(event)" class="form-grid-2">
+                                <div class="form-group">
+                                    <label>Cours</label>
+                                    <select id="seance-cours" required></select>
+                                </div>
+                                <div class="form-group">
+                                    <label>Campus</label>
+                                    <select id="seance-campus" required></select>
+                                </div>
+                                <div class="form-group">
+                                    <label>Jour</label>
+                                    <select id="seance-jour" required>
+                                        <option>Lundi</option><option>Mardi</option><option>Mercredi</option>
+                                        <option>Jeudi</option><option>Vendredi</option><option>Samedi</option><option>Dimanche</option>
+                                    </select>
+                                </div>
+                                <div class="form-group">
+                                    <label>Salle</label>
+                                    <input type="text" id="seance-salle" placeholder="Ex: Salle Info 1" required>
+                                </div>
+                                <div class="form-group">
+                                    <label>Heure Début</label>
+                                    <input type="time" id="seance-debut" value="08:00" required>
+                                </div>
+                                <div class="form-group">
+                                    <label>Heure Fin</label>
+                                    <input type="time" id="seance-fin" value="11:00" required>
+                                </div>
+                                <div class="form-group col-span-2">
+                                    <button type="submit" class="btn btn-primary w-100">
+                                        <i class="fa-solid fa-calendar-plus"></i> Ajouter la Séance (Vérifie conflits salle/prof)
+                                    </button>
+                                </div>
+                            </form>
+                        </div>
+                    </div>
+
+                    <div class="card p-20 mt-20">
+                        <h3>Emploi du Temps Hebdomadaire</h3>
+                        <table class="data-table mt-12">
+                            <thead><tr><th>Jour</th><th>Horaire</th><th>Cours</th><th>Enseignant</th><th>Salle</th><th>Campus</th></tr></thead>
+                            <tbody id="seances-tbody"></tbody>
+                        </table>
+                    </div>
+                </section>
+
+                <!-- ONGLET 5 : ÉVALUATIONS, NOTES, VERROUILLAGE & AUDIT (RF13–RF16, RG5–RG9) -->
+                <section id="tab-notes" class="app-tab">
+                    <div class="dash-grid-2">
+                        <div class="card p-20">
+                            <div class="card-head-flex">
+                                <h3>Définir une Évaluation (RF13)</h3>
+                            </div>
+                            <form onsubmit="App.creerEvaluation(event)" class="form-grid-2">
+                                <div class="form-group">
+                                    <label>Cours</label>
+                                    <select id="eval-cours" required onchange="App.chargerNotesEtEvaluations()"></select>
+                                </div>
+                                <div class="form-group">
+                                    <label>Type d'évaluation</label>
+                                    <select id="eval-type">
+                                        <option>Devoir</option>
+                                        <option>Travaux Pratiques</option>
+                                        <option>Examen Final</option>
+                                    </select>
+                                </div>
+                                <div class="form-group">
+                                    <label>Pondération (%)</label>
+                                    <input type="number" id="eval-pond" min="5" max="100" value="30" required>
+                                </div>
+                                <div class="form-group">
+                                    <label>Session</label>
+                                    <select id="eval-session">
+                                        <option>Normale</option>
+                                        <option>Rattrapage</option>
+                                    </select>
+                                </div>
+                                <div class="form-group col-span-2">
+                                    <button type="submit" class="btn btn-secondary w-100">Ajouter cette évaluation</button>
+                                </div>
+                            </form>
+                            <div id="eval-liste-cours" class="mt-12"></div>
+                        </div>
+
+                        <div class="card p-20">
+                            <h3>Saisir / Modifier une Note (RF14, RG5, RG9)</h3>
+                            <form onsubmit="App.enregistrerNote(event)" class="form-grid-2">
+                                <div class="form-group">
+                                    <label>Étudiant inscrit au cours</label>
+                                    <select id="note-etudiant" required></select>
+                                </div>
+                                <div class="form-group">
+                                    <label>Évaluation</label>
+                                    <select id="note-evaluation" required></select>
+                                </div>
+                                <div class="form-group">
+                                    <label>Note (sur <span id="note-bareme-lbl">100</span>)</label>
+                                    <input type="number" step="0.1" id="note-valeur" min="0" max="100" required>
+                                </div>
+                                <div class="form-group">
+                                    <label>Motif (si note déjà validée)</label>
+                                    <input type="text" id="note-motif" placeholder="Révision copie / Erreur saisie">
+                                </div>
+                                <div class="form-group col-span-2">
+                                    <button type="submit" class="btn btn-primary w-100">
+                                        <i class="fa-solid fa-check"></i> Enregistrer la Note & Calculer Moyenne
+                                    </button>
+                                </div>
+                            </form>
+                        </div>
+                    </div>
+
+                    <div class="card p-20 mt-20">
+                        <div class="card-head-flex">
+                            <h3>Notes Enregistrées & Moyennes Calculées</h3>
+                        </div>
+                        <table class="data-table">
+                            <thead>
+                                <tr>
+                                    <th>Étudiant</th><th>Cours & Évaluation</th><th>Note</th><th>Moyenne Cours</th><th>Résultat</th><th>Validation</th><th>Action</th>
+                                </tr>
+                            </thead>
+                            <tbody id="notes-tbody"></tbody>
+                        </table>
+                    </div>
+
+                    <div id="card-journal-notes" class="card p-20 mt-20">
+                        <h3>Journal d'Audit des Notes Validées Modifiées (RG9)</h3>
+                        <table class="data-table mt-8">
+                            <thead><tr><th>Date</th><th>Auteur</th><th>Note #</th><th>Ancienne</th><th>Nouvelle</th><th>Motif</th></tr></thead>
+                            <tbody id="journal-notes-tbody"></tbody>
+                        </table>
+                    </div>
+                </section>
+
+                <!-- ONGLET 6 : ADMINISTRATION & PARAMÈTRES (RF8, RG9) -->
+                <section id="tab-admin" class="app-tab">
+                    <div class="dash-grid-2">
+                        <div class="card p-20">
+                            <h3>Tarifs & Paramètres Académiques (RF8 / RG9)</h3>
+                            <p class="text-muted mb-12">Espace protégé : réservé exclusivement à l'<strong>Administrateur</strong> authentifié.</p>
+                            <form onsubmit="App.sauvegarderParametres(event)" class="form-grid-2">
+                                <div class="form-group">
+                                    <label>Devise affichée</label>
+                                    <input type="text" id="adm-devise" required>
+                                </div>
+                                <div class="form-group">
+                                    <label>Date de rentrée</label>
+                                    <input type="text" id="adm-rentree" required>
+                                </div>
+                                <div class="form-group">
+                                    <label>Frais d'inscription</label>
+                                    <input type="number" step="0.01" id="adm-insc" required>
+                                </div>
+                                <div class="form-group">
+                                    <label>Frais d'entrée</label>
+                                    <input type="number" step="0.01" id="adm-entree" required>
+                                </div>
+                                <div class="form-group">
+                                    <label>Semestriel Demi-bourse</label>
+                                    <input type="number" step="0.01" id="adm-demi" required>
+                                </div>
+                                <div class="form-group">
+                                    <label>Semestriel Sans demi-bourse</label>
+                                    <input type="number" step="0.01" id="adm-sans" required>
+                                </div>
+                                <div class="form-group">
+                                    <label>Annuel Bourse partielle</label>
+                                    <input type="number" step="0.01" id="adm-partielle" required>
+                                </div>
+                                <div class="form-group">
+                                    <label>Barème & Seuil réussite</label>
+                                    <div style="display:flex; gap:8px;">
+                                        <input type="number" id="adm-bareme" title="Barème" required>
+                                        <input type="number" id="adm-seuil" title="Seuil" required>
+                                    </div>
+                                </div>
+                                <div class="form-group col-span-2">
+                                    <button type="submit" class="btn btn-primary w-100">
+                                        <i class="fa-solid fa-save"></i> Enregistrer la Configuration
+                                    </button>
+                                </div>
+                            </form>
+                        </div>
+
+                        <div class="card p-20">
+                            <h3>Évolutivité : Ajouter Campus ou Filière</h3>
+                            <form onsubmit="App.ajouterCampus(event)" class="mb-20">
+                                <h4>Nouveau Campus</h4>
+                                <div class="form-grid-2 mt-8">
+                                    <input type="text" id="new-campus-nom" placeholder="Nom du campus (ex: Hinche)" required>
+                                    <input type="text" id="new-campus-adresse" placeholder="Adresse complète" required>
+                                </div>
+                                <button type="submit" class="btn btn-sm btn-secondary mt-8">Ajouter Campus</button>
+                            </form>
+                            <hr class="divider">
+                            <form onsubmit="App.ajouterFiliere(event)">
+                                <h4>Nouvelle Filière</h4>
+                                <div class="form-grid-2 mt-8">
+                                    <input type="text" id="new-filiere-nom" placeholder="Nom de la filière" required>
+                                    <select id="new-filiere-prog">
+                                        <option value="Demi-bourse">Demi-bourse</option>
+                                        <option value="Bourse partielle">Bourse partielle</option>
+                                    </select>
+                                </div>
+                                <button type="submit" class="btn btn-sm btn-secondary mt-8">Ajouter Filière</button>
+                            </form>
+                        </div>
+                    </div>
+
+                    <div class="card p-20 mt-20">
+                        <div class="card-head-flex">
+                            <h3><i class="fa-solid fa-users-gear text-orange"></i> Gestion des Comptes & Accès (Multi-Rôles)</h3>
+                        </div>
+                        <div class="dash-grid-2">
+                            <form onsubmit="App.creerOuMajUtilisateur(event)" class="form-grid-2">
+                                <div class="form-group">
+                                    <label>Identifiant *</label>
+                                    <input type="text" id="usr-identifiant" placeholder="ex: agent2" required>
+                                </div>
+                                <div class="form-group">
+                                    <label>Nom complet *</label>
+                                    <input type="text" id="usr-nom" placeholder="ex: Marie-Claire Jean" required>
+                                </div>
+                                <div class="form-group">
+                                    <label>Mot de passe</label>
+                                    <input type="password" id="usr-mdp" placeholder="Obligatoire si nouveau compte">
+                                </div>
+                                <div class="form-group">
+                                    <label>Rôle d'accès *</label>
+                                    <select id="usr-role" required>
+                                        <option value="Agent d'inscription">Agent d'inscription</option>
+                                        <option value="Enseignant">Enseignant</option>
+                                        <option value="Direction">Direction</option>
+                                        <option value="Administrateur">Administrateur</option>
+                                    </select>
+                                </div>
+                                <div class="form-group col-span-2">
+                                    <button type="submit" class="btn btn-gold w-100">
+                                        <i class="fa-solid fa-user-lock"></i> Créer / Mettre à jour le Compte
+                                    </button>
+                                </div>
+                            </form>
+
+                            <div class="table-wrap">
+                                <table class="data-table">
+                                    <thead>
+                                        <tr><th>Identifiant</th><th>Nom Complet</th><th>Rôle</th><th>Action</th></tr>
+                                    </thead>
+                                    <tbody id="admin-users-tbody"></tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+            </div>
+        </main>
+    </div>
+
+    <!-- ====================================================================== -->
+    <!-- MODALS DE GESTION (PIÈCES, PAIEMENTS, NOUVEL ÉTUDIANT, RELEVÉ PDF)      -->
+    <!-- ====================================================================== -->
+    <div id="modal-pieces" class="modal-overlay">
+        <div class="modal-card">
+            <div class="modal-header">
+                <h3>Suivi des 6 Pièces d'Admission (RF4 & RG2)</h3>
+                <button class="modal-close" onclick="App.closeModals()">&times;</button>
+            </div>
+            <div class="modal-body" id="modal-pieces-body"></div>
+        </div>
+    </div>
+
+    <div id="modal-paiements" class="modal-overlay">
+        <div class="modal-card modal-lg">
+            <div class="modal-header">
+                <h3>Suivi des Paiements & Solde (RF5 & RG4)</h3>
+                <button class="modal-close" onclick="App.closeModals()">&times;</button>
+            </div>
+            <div class="modal-body" id="modal-paiements-body"></div>
+        </div>
+    </div>
+
+    <div id="modal-releve" class="modal-overlay">
+        <div class="modal-card modal-lg">
+            <div class="modal-header no-print">
+                <h3>Relevé de Notes Officiel (RF16)</h3>
+                <div>
+                    <button class="btn btn-sm btn-primary" onclick="window.print()"><i class="fa-solid fa-print"></i> Imprimer / PDF</button>
+                    <button class="modal-close" onclick="App.closeModals()">&times;</button>
+                </div>
+            </div>
+            <div class="modal-body" id="modal-releve-body"></div>
+        </div>
+    </div>
+
+    <div id="modal-nouvelle-inscription" class="modal-overlay">
+        <div class="modal-card modal-lg">
+            <div class="modal-header">
+                <h3>Nouvelle Inscription Étudiant (Agent)</h3>
+                <button class="modal-close" onclick="App.closeModals()">&times;</button>
+            </div>
+            <div class="modal-body">
+                <form onsubmit="App.soumettreInscriptionAgent(event)" class="form-grid-2">
+                    <div class="form-group"><label>Nom *</label><input type="text" id="ag-nom" required></div>
+                    <div class="form-group"><label>Prénom *</label><input type="text" id="ag-prenom" required></div>
+                    <div class="form-group"><label>Date de naissance *</label><input type="date" id="ag-dob" required></div>
+                    <div class="form-group"><label>Sexe</label><select id="ag-sexe"><option value="M">Masculin</option><option value="F">Féminin</option></select></div>
+                    <div class="form-group"><label>Email *</label><input type="email" id="ag-email" required></div>
+                    <div class="form-group"><label>Téléphone *</label><input type="text" id="ag-tel" required></div>
+                    <div class="form-group"><label>Campus</label><select id="ag-campus"></select></div>
+                    <div class="form-group"><label>Filière</label><select id="ag-filiere" onchange="App.syncProgrammeDepuisFiliere('ag')"></select></div>
+                    <div class="form-group">
+                        <label>Programme</label>
+                        <select id="ag-programme">
+                            <option value="Demi-bourse">Demi-bourse</option>
+                            <option value="Sans demi-bourse">Sans demi-bourse</option>
+                            <option value="Bourse partielle">Bourse partielle</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label>Horaire</label>
+                        <select id="ag-horaire"><option value="Semaine">Semaine</option><option value="Week-end">Week-end</option></select>
+                    </div>
+                    <div class="form-group col-span-2">
+                        <button type="submit" class="btn btn-primary w-100">Enregistrer l'Inscription</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <div id="modal-cours" class="modal-overlay">
+        <div class="modal-card">
+            <div class="modal-header">
+                <h3>Créer un Nouveau Cours (RF9)</h3>
+                <button class="modal-close" onclick="App.closeModals()">&times;</button>
+            </div>
+            <div class="modal-body">
+                <form onsubmit="App.creerCours(event)">
+                    <div class="form-group"><label>Code (ex: INF-205) *</label><input type="text" id="c-code" required></div>
+                    <div class="form-group"><label>Intitulé *</label><input type="text" id="c-intitule" required></div>
+                    <div class="form-grid-2">
+                        <div class="form-group"><label>Crédits</label><input type="number" id="c-credits" value="3" min="1" max="10"></div>
+                        <div class="form-group"><label>Volume (h)</label><input type="number" id="c-vol" value="45"></div>
+                    </div>
+                    <div class="form-grid-2">
+                        <div class="form-group"><label>Semestre</label><select id="c-semestre"><option>Semestre 1</option><option>Semestre 2</option></select></div>
+                        <div class="form-group"><label>Filière</label><select id="c-filiere"></select></div>
+                    </div>
+                    <div class="form-group"><label>Enseignant</label><select id="c-enseignant"></select></div>
+                    <button type="submit" class="btn btn-primary w-100">Enregistrer le Cours</button>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <div id="modal-enseignant" class="modal-overlay">
+        <div class="modal-card">
+            <div class="modal-header">
+                <h3>Ajouter un Enseignant (RF10)</h3>
+                <button class="modal-close" onclick="App.closeModals()">&times;</button>
+            </div>
+            <div class="modal-body">
+                <form onsubmit="App.creerEnseignant(event)">
+                    <div class="form-group"><label>Nom complet *</label><input type="text" id="ens-nom" required></div>
+                    <div class="form-group"><label>Spécialité *</label><input type="text" id="ens-spec" required></div>
+                    <div class="form-group"><label>Téléphone *</label><input type="text" id="ens-tel" required></div>
+                    <div class="form-group"><label>Email</label><input type="email" id="ens-email"></div>
+                    <button type="submit" class="btn btn-primary w-100">Enregistrer</button>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <div id="modal-login" class="modal-overlay">
+        <div class="modal-card login-modal-card">
+            <div class="modal-header login-modal-header">
+                <div class="login-brand-head">
+                    <img src="/static/images/logo_unasmoh.jpg" alt="UNASMOH" class="login-logo">
+                    <div>
+                        <h3>Connexion Portail Privé</h3>
+                        <p>Accès sécurisé selon votre rôle UNASMOH</p>
+                    </div>
+                </div>
+                <button class="modal-close" onclick="App.closeModals()">&times;</button>
+            </div>
+            <div class="modal-body">
+                <form onsubmit="App.soumettreLogin(event)">
+                    <div class="form-group mb-12">
+                        <label>Identifiant *</label>
+                        <input type="text" id="login-identifiant" placeholder="Votre identifiant" required autocomplete="username">
+                    </div>
+                    <div class="form-group mb-12">
+                        <label>Mot de passe *</label>
+                        <input type="password" id="login-mdp" placeholder="••••••••" required autocomplete="current-password">
+                    </div>
+                    <div id="login-error" class="result-banner error mb-12" style="display:none;"></div>
+                    <button type="submit" class="btn btn-gold w-100 btn-lg">
+                        <i class="fa-solid fa-lock-open"></i> Se Connecter à Mon Espace
+                    </button>
+                </form>
+
+                <details class="login-demo-help mt-16">
+                    <summary><i class="fa-solid fa-key"></i> Comptes par défaut (Accès par rôle)</summary>
+                    <div class="demo-accounts-grid mt-8">
+                        <button type="button" class="demo-acc-btn" onclick="App.remplirLoginDemo('admin', 'admin2026')">
+                            <strong>Administrateur</strong>
+                            <span>admin / admin2026</span>
+                            <small>Accès complet &amp; Paramètres</small>
+                        </button>
+                        <button type="button" class="demo-acc-btn" onclick="App.remplirLoginDemo('direction', 'dir2026')">
+                            <strong>Direction</strong>
+                            <span>direction / dir2026</span>
+                            <small>Tableau de bord, Stats &amp; Validation</small>
+                        </button>
+                        <button type="button" class="demo-acc-btn" onclick="App.remplirLoginDemo('agent', 'agent2026')">
+                            <strong>Agent d'inscription</strong>
+                            <span>agent / agent2026</span>
+                            <small>Inscriptions, 6 Pièces, Paiements &amp; Cours</small>
+                        </button>
+                        <button type="button" class="demo-acc-btn" onclick="App.remplirLoginDemo('enseignant', 'prof2026')">
+                            <strong>Enseignant</strong>
+                            <span>enseignant / prof2026</span>
+                            <small>Évaluations, Notes &amp; Horaires</small>
+                        </button>
+                    </div>
+                </details>
+            </div>
+        </div>
+    </div>
+
+    <div id="toast-container"></div>
+    <script src="/static/js/app.js"></script>
+</body>
+</html>
